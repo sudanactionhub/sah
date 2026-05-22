@@ -325,7 +325,7 @@ function BasicInformationStep({ formData, handleInputChange, handleCheckboxChang
         <input type="tel" name="phonenumber" value={formData.phonenumber} onChange={handleInputChange} placeholder="+1 (xxx) xxx-xxxx" className={inputClass(errors?.phonenumber)} />
       </FormField>
 
-       <FormField label="location" required error={errors?.location}>
+       <FormField label="Location" required error={errors?.location}>
         <input type="text" name="location" value={formData.location} onChange={handleInputChange} placeholder="20001" className={inputClass(errors?.location)} />
       </FormField>
 
