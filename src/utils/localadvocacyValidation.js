@@ -1,25 +1,13 @@
-/**
- * Validation utilities for the Local Advocacy Intake form
- * Provides client-side validation, sanitization, and submission preparation.
- */
 
 export const VALIDATION_RULES = {
   firstname: { required: true, minLength: 2, maxLength: 100 },
   lastname: { required: true, minLength: 2, maxLength: 100 },
   email: { required: true, pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/ },
   phonenumber: { required: false, pattern: /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/ },
-  city: { required: true, minLength: 2, maxLength: 200 },
-  state: { required: true, minLength: 2, maxLength: 100 },
   zipcode: { required: true, minLength: 3, maxLength: 5 },
   organizationAffiliation: { required: false, maxLength: 200 },
-  involvementlevel: { required: true },
-  availability: { required: true },
-  hoursPerWeek: { required: false },
-  contributionWays: { required: true },
-  sudanConnection: { required: false, maxLength: 1000 },
+  interests: { required: true },
   additionalInfo: { required: false, maxLength: 1000 },
-  heardAbout: { required: false },
-  otherSource: { required: false, minLength: 2, maxLength: 300 },
   honeypot: { required: false },
 };
 
@@ -28,18 +16,10 @@ export const FIELD_ORDER = [
   'lastname',
   'email',
   'phonenumber',
-  'city',
-  'state',
   'zipcode',
   'organizationAffiliation',
-  'involvementlevel',
-  'availability',
-  'hoursPerWeek',
-  'contributionWays',
-  'sudanConnection',
+  'interests',
   'additionalInfo',
-  'heardAbout',
-  'otherSource',
   'honeypot',
 ];
 
@@ -48,26 +28,17 @@ export const FIELD_TO_STEP = {
   lastname: 0,
   email: 0,
   phonenumber: 0,
-  city: 0,
-  state: 0,
   zipcode: 0,
   organizationAffiliation: 0,
-  involvementlevel: 1,
-  availability: 1,
-  hoursPerWeek: 1,
-  contributionWays: 2,
-  sudanConnection: 2,
-  additionalInfo: 2,
-  heardAbout: 2,
-  otherSource: 2,
-  honeypot: 2,
+  interests: 0,
+  additionalInfo: 0,
+  honeypot: 0,
 };
 
 function getFieldErrorMessage(fieldName) {
   const messages = {
     email: 'Please enter a valid email address',
     phonenumber: 'Please enter a valid phone number',
-    portfolio: 'Please enter a valid URL or include http/https',
   };
   return messages[fieldName] || 'Please correct this field';
 }
@@ -102,26 +73,12 @@ export function validateField(fieldName, value, formData = {}) {
     }
   }
 
-  if (fieldName === 'otherExperience' && formData.priorExperiences?.includes('Other')) {
-    if (!value || value.toString().trim() === '') {
-      errors.push('Please explain your other experience');
-    }
-  }
-
-  if (fieldName === 'otherSource' && formData.heardAbout === 'Other (please specify)') {
-    if (!value || value.toString().trim() === '') {
-      errors.push('Please specify where you heard about us');
-    }
-  }
-
-  return { valid: errors.length === 0, error: errors.length > 0 ? errors[0] : null };
+  return { valid: errors.length === 0, error: errors[0] || null };
 }
 
 export function validateStep(step, formData) {
   const stepFields = {
-    0: ['firstname', 'lastname', 'email', 'phonenumber', 'city', 'state', 'zipcode', 'organizationAffiliation'],
-    1: ['involvementlevel', 'availability', 'hoursPerWeek'],
-    2: ['contributionWays', 'sudanConnection', 'additionalInfo'],
+    0: ['firstname', 'lastname', 'email', 'phonenumber', 'zipcode', 'organizationAffiliation', 'interests', 'additionalInfo']
   };
 
   const fields = stepFields[step] || [];
@@ -192,14 +149,9 @@ export function sanitizeFormData(formData) {
     'lastname',
     'email',
     'phonenumber',
-    'city',
-    'state',
     'zipcode',
     'organizationAffiliation',
-    'involvementlevel',
-    'sudanConnection',
     'additionalInfo',
-    'otherSource',
     'honeypot',
   ];
 
@@ -209,13 +161,11 @@ export function sanitizeFormData(formData) {
     }
   });
 
-  if (Array.isArray(sanitized.priorExperiences)) {
-    sanitized.priorExperiences = sanitized.priorExperiences.map((item) => sanitizeInput(String(item)));
+  if (Array.isArray(sanitized.interests)) {
+    sanitized.interests = sanitized.interests.map((item) =>
+      sanitizeInput(String(item))
+    );
   }
-  if (Array.isArray(sanitized.contributionWays)) {
-    sanitized.contributionWays = sanitized.contributionWays.map((item) => sanitizeInput(String(item)));
-  }
-
   return sanitized;
 }
 

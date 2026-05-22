@@ -76,7 +76,7 @@ const Navigation = () => {
       label: 'Advocacy',
       items: [
         { name: 'Our Advocacy Work', path: '/advocacy' },
-        { name: 'Be an Advocate', path: '/local-advocacy-intake' },
+        { name: 'UAE Arms Embargo Now', path: '/UAE-Arms-Embargo-Intake-Form' },
         // Updated humanitarian link
         //{ name: 'Humanitarian', path: '/humanitarian' },
         //{ name: 'Diaspora', path: '/diaspora' },
@@ -85,7 +85,7 @@ const Navigation = () => {
     {
       label: 'Events',
       items: [
-        { name: "Sudan Synergy Summit '26", path: '/event-programming' },
+        { name: "Sudan Synergy Summit '26", path: '/sss26' },
         { name: 'Events', path: '/event-programming' },
         { name: 'Events Calendar', path: '/events' },
       ],

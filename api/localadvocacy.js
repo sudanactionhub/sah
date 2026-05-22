@@ -58,7 +58,6 @@ function checkRateLimit(ipAddress) {
 function sanitizeString(text) {
   if (typeof text !== 'string') return text;
   return text
-    .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
@@ -131,60 +130,12 @@ function validateFormData(data) {
     errors.push('Valid email is required');
   }
 
-  if (!data.city || data.city.trim() === '') {
-    errors.push('City is required');
-  }
-
-  if (!data.state || data.state.trim() === '') {
-    errors.push('State is required');
-  }
-
   if (!data.zipcode || data.zipcode.trim() === '') {
     errors.push('Zip code is required');
   }
 
-  if (!data.currentRole || data.currentRole.trim() === '') {
-    errors.push('Current role is required');
-  }
-
-  if (!data.backgroundExperience || data.backgroundExperience.trim() === '') {
-    errors.push('Background experience is required');
-  }
-
-  if (!data.drawsToHub || data.drawsToHub.trim() === '') {
-    errors.push('Please tell us what draws you to Sudan Action Hub');
-  }
-
-  if (!Array.isArray(data.contributionWays) || data.contributionWays.length === 0) {
-    errors.push('Please select at least one area of contribution');
-  }
-
-  if (!data.availability || data.availability.trim() === '') {
-    errors.push('Please indicate your availability');
-  }
-
-  if (!data.mayContact || data.mayContact.trim() === '') {
-    errors.push('Please indicate if we may contact you');
-  }
-
-  if (!data.heardAbout || data.heardAbout.trim() === '') {
-    errors.push('Please tell us how you heard about us');
-  }
-
-  if (data.phonenumber && !isValidPhoneNumber(data.phonenumber)) {
-    errors.push('Invalid phone number format');
-  }
-
-  if (Array.isArray(data.priorExperiences) && data.priorExperiences.includes('Other')) {
-    if (!data.otherExperience || data.otherExperience.trim() === '') {
-      errors.push('Please explain what other experience you have');
-    }
-  }
-
-  if (data.heardAbout === 'Other (please specify)') {
-    if (!data.otherSource || data.otherSource.trim() === '') {
-      errors.push('Please specify where you heard about us');
-    }
+  if (!Array.isArray(data.interests) || data.interests.length === 0) {
+    errors.push('Please select at least one area of contribution');  
   }
 
   return {
@@ -204,19 +155,10 @@ function sanitizeFormData(data) {
     'lastname',
     'email',
     'phonenumber',
-    'city',
-    'state',
     'zipcode',
     'organizationAffiliation',
-    'portfolio',
-    'currentRole',
-    'backgroundExperience',
-    'otherExperience',
-    'drawsToHub',
-    'skillsPerspectives',
-    'sudanConnection',
+    'interests',
     'additionalInfo',
-    'otherSource',
     'honeypot',
   ];
 
@@ -226,14 +168,10 @@ function sanitizeFormData(data) {
     }
   });
 
-  if (Array.isArray(sanitized.priorExperiences)) {
-    sanitized.priorExperiences = sanitized.priorExperiences.map((item) =>
-      sanitizeString(item)
-    );
-  }
 
-  if (Array.isArray(sanitized.contributionWays)) {
-    sanitized.contributionWays = sanitized.contributionWays.map((item) =>
+
+  if (Array.isArray(sanitized.interests)) {
+    sanitized.interests = sanitized.interests.map((item) =>
       sanitizeString(item)
     );
   }
@@ -258,12 +196,8 @@ async function storeSubmission(sanitizedData) {
           lastname: sanitizedData.lastname,
           email: sanitizedData.email,
           phonenumber: sanitizedData.phonenumber,
-          city: sanitizedData.city,
-          state: sanitizedData.state,
           zipcode: sanitizedData.zipcode,
-          involvementlevel: JSON.stringify(sanitizedData.involvementlevel || []),
-          payload_json: sanitizedData, // Store full form data
-          created_at: new Date().toISOString(),
+          interests: JSON.stringify(sanitizedData.interests || []),
         },
       ])
       .select();
