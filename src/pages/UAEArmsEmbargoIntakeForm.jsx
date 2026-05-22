@@ -18,13 +18,13 @@ const STEPS = [
   { title: 'Basic Information', description: 'Let\'s start with your contact details' },];
 
 const CONTRIBUTION_OPTIONS = [
-  'Media and public awareness',
+  'Press, Media and Public Awareness',
   'Policy Research',
-  'Events & convenings',
-  'Press and communications',
-  'Community mobilization organizing',
+  'Events & Convenings',
+  'Protests & Community Mobilization Organizing',
   'Strategic planning or advising',
   'Not sure yet / open to discussion',
+  'I Represent an Organization and am Open to Signing On to Public Statements or Letters',
 ];
 
 const EXPERIENCE_OPTIONS = [
@@ -101,7 +101,7 @@ const UAEArmsEmbargoIntakeForm = () => {
       lastname: '',
       email: '',
       phonenumber: '',
-      zipcode: '',
+      location: '',
       organizationAffiliation: '',
       interests: [],
       additionalInfo: '',
@@ -197,7 +197,7 @@ const UAEArmsEmbargoIntakeForm = () => {
            lastname: submissionData.lastname,
            email: submissionData.email,
            phonenumber: submissionData.phonenumber,
-           zipcode: submissionData.zipcode,
+           location: submissionData.location,
            payload_json: submissionData,
            created_at: new Date().toISOString(),
          }]);
@@ -325,8 +325,8 @@ function BasicInformationStep({ formData, handleInputChange, handleCheckboxChang
         <input type="tel" name="phonenumber" value={formData.phonenumber} onChange={handleInputChange} placeholder="+1 (xxx) xxx-xxxx" className={inputClass(errors?.phonenumber)} />
       </FormField>
 
-       <FormField label="Zipcode" required error={errors?.zipcode}>
-        <input type="text" name="zipcode" value={formData.zipcode} onChange={handleInputChange} placeholder="20001" className={inputClass(errors?.zipcode)} />
+       <FormField label="location" required error={errors?.location}>
+        <input type="text" name="location" value={formData.location} onChange={handleInputChange} placeholder="20001" className={inputClass(errors?.location)} />
       </FormField>
 
       <FormField label="Organization or Affiliation" error={errors?.organizationAffiliation} helperText="Optional: include if relevant">

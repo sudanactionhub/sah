@@ -4,7 +4,7 @@ export const VALIDATION_RULES = {
   lastname: { required: true, minLength: 2, maxLength: 100 },
   email: { required: true, pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/ },
   phonenumber: { required: false, pattern: /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/ },
-  zipcode: { required: true, minLength: 3, maxLength: 5 },
+  location: { required: true, minLength: 2, maxLength: 100 },
   organizationAffiliation: { required: false, maxLength: 200 },
   interests: { required: true },
   additionalInfo: { required: false, maxLength: 1000 },
@@ -16,7 +16,7 @@ export const FIELD_ORDER = [
   'lastname',
   'email',
   'phonenumber',
-  'zipcode',
+  'location',
   'organizationAffiliation',
   'interests',
   'additionalInfo',
@@ -28,7 +28,7 @@ export const FIELD_TO_STEP = {
   lastname: 0,
   email: 0,
   phonenumber: 0,
-  zipcode: 0,
+  location: 0,
   organizationAffiliation: 0,
   interests: 0,
   additionalInfo: 0,
@@ -78,7 +78,7 @@ export function validateField(fieldName, value, formData = {}) {
 
 export function validateStep(step, formData) {
   const stepFields = {
-    0: ['firstname', 'lastname', 'email', 'phonenumber', 'zipcode', 'organizationAffiliation', 'interests', 'additionalInfo']
+    0: ['firstname', 'lastname', 'email', 'phonenumber', 'location', 'organizationAffiliation', 'interests', 'additionalInfo']
   };
 
   const fields = stepFields[step] || [];
@@ -149,7 +149,7 @@ export function sanitizeFormData(formData) {
     'lastname',
     'email',
     'phonenumber',
-    'zipcode',
+    'location',
     'organizationAffiliation',
     'additionalInfo',
     'honeypot',

@@ -130,8 +130,8 @@ function validateFormData(data) {
     errors.push('Valid email is required');
   }
 
-  if (!data.zipcode || data.zipcode.trim() === '') {
-    errors.push('Zip code is required');
+  if (!data.location || data.location.trim() === '') {
+    errors.push('Location is required');
   }
 
   if (!Array.isArray(data.interests) || data.interests.length === 0) {
@@ -155,7 +155,7 @@ function sanitizeFormData(data) {
     'lastname',
     'email',
     'phonenumber',
-    'zipcode',
+    'location',
     'organizationAffiliation',
     'interests',
     'additionalInfo',
@@ -196,7 +196,7 @@ async function storeSubmission(sanitizedData) {
           lastname: sanitizedData.lastname,
           email: sanitizedData.email,
           phonenumber: sanitizedData.phonenumber,
-          zipcode: sanitizedData.zipcode,
+          location: sanitizedData.location,
           interests: JSON.stringify(sanitizedData.interests || []),
         },
       ])
