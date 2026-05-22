@@ -198,7 +198,6 @@ const UAEArmsEmbargoIntakeForm = () => {
            email: submissionData.email,
            phonenumber: submissionData.phonenumber,
            location: submissionData.location,
-           payload_json: submissionData,
            created_at: new Date().toISOString(),
          }]);
          if (dbError) err = dbError; else success = true;
