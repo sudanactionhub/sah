@@ -326,7 +326,7 @@ function BasicInformationStep({ formData, handleInputChange, handleCheckboxChang
       </FormField>
 
        <FormField label="Location" required error={errors?.location}>
-        <input type="text" name="location" value={formData.location} onChange={handleInputChange} placeholder="20001" className={inputClass(errors?.location)} />
+        <input type="text" name="location" value={formData.location} onChange={handleInputChange} placeholder="City, State" className={inputClass(errors?.location)} />
       </FormField>
 
       <FormField label="Organization or Affiliation" error={errors?.organizationAffiliation} helperText="Optional: include if relevant">
