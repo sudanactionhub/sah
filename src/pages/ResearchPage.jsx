@@ -390,7 +390,7 @@ const ResearchPage = () => {
               View Archive <ExternalLink className="ml-2 h-4 w-4" />
             </Button>
           </div>
-
+{/*
           <div className="bg-gray-50 rounded-xl p-6 border border-gray-200 shadow-sm">
             <h3 className="text-xl font-bold text-gray-900 mb-4">Featured Report: Situation Analysis</h3>
             <div className="aspect-[16/9] w-full bg-gray-200 rounded-lg overflow-hidden mb-6">
@@ -410,7 +410,7 @@ const ResearchPage = () => {
           </div>
         </div>
       </div>
-
+*/}
       {/* Secure Evidence Intake */}
       <div id="evidence-intake" className="py-16 bg-gray-900 text-white">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
