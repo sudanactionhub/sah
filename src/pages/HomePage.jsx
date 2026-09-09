@@ -116,7 +116,7 @@ const HomePage = () => {
             <h2 className="text-3xl lg:text-4xl font-bold text-black-900 mb-4">
               Our Mission
             </h2>
-            <p className="text-xl text-black-600 max-w-3xl mx-auto">Sudan Action Hub mobilizes information, networks, and practical tools to support humanitarian relief, document human rights abuses, strengthen advocacy, and coordinate global action for the people of Sudan, with particular attention to victims of violence in Darfur and other affected regions. We connect individuals, grassroots groups, NGOs, researchers, and policymakers so that evidence-based advocacy, safe collaboration, and life-saving assistance can be scaled effectively.</p>
+            <p className="text-xl text-black-600 max-w-3xl mx-auto">Sudan Action Hub mobilizes information networks and practical tools to document human rights violations, strengthen advocacy, drive international policy, support peace processes, and coordinate global action for the people of Sudan. We connect individuals, grassroots groups, civil society organizations, researchers, and policymakers to improve the integrity and delivery of evidence-based advocacy, community empowerment, and life-saving assistance.</p>
           </motion.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
