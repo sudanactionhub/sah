@@ -1,4 +1,5 @@
 import react from 'react';
+import { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 import { Toaster } from '@/components/ui/toaster';
@@ -44,6 +45,16 @@ import RegisterUserPage from '@/pages/auth/RegisterUserPage';
 //import UserDashboard from '@/pages/dashboard/UserDashboard';
 import InternalAdminDashboard from '@/pages/admin/InternalAdminDashboard';
 
+const SSC_TICKETS_URL = 'https://www.eventbrite.com/e/sudan-solidarity-cup-tickets-2005829888191?utm_campaign=social&utm_content=attendeeshare&utm_medium=discovery&utm_term=es1-listing-c&aff=ebdsshcopyurl';
+
+function SSCRedirect() {
+	useEffect(() => {
+		window.location.replace(SSC_TICKETS_URL);
+	}, []);
+
+	return null;
+}
+
 function App() {
 	return (
 		<AuthProvider>
@@ -60,6 +71,7 @@ function App() {
 							<Routes>
 								{/* Public Routes */}
 								<Route path="/" element={<HomePage />} />
+								<Route path="/ssc/*" element={<SSCRedirect />} />
 								<Route path="/news" element={<NewsPage />} />
 								<Route path="/research" element={<ResearchPage />} />
 								<Route path="/organization-directory" element={<OrganizationDirectoryPage />} />
